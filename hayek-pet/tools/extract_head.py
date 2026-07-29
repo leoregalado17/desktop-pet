@@ -10,19 +10,28 @@ This script undoes that, once, and writes a true one-pixel-per-cell PNG that
 keeps the likeness: the face comes from the original artwork instead of from
 somebody's approximation of it.
 
-    python3 tools/extract_head.py        # -> hayekpet/assets/head.png
+The repository does not carry the reference photograph -- it is somebody else's
+artwork, of a real person. Its *output*, `hayekpet/assets/head.png`, is checked
+in, so `make_sprites.py` and the build never need the original. This tool is
+only re-run when the crop or the palette needs to change, and then you supply
+the image yourself.
+
+    python3 tools/extract_head.py [path/to/reference.jpg]
 """
 
 from __future__ import annotations
 
 import os
+import sys
 from collections import deque
 
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SOURCE = os.path.join(ROOT, "assets", "reference", "hayek.jpg")
+# Deliberately not in git; see the module docstring. Kept as the default path so
+# that a local copy dropped here just works.
+DEFAULT_SOURCE = os.path.join(ROOT, "assets", "reference", "hayek.jpg")
 OUT = os.path.join(ROOT, "hayekpet", "assets", "head.png")
 
 # The art grid, measured from the source rather than guessed. The printed graph
@@ -156,9 +165,16 @@ def trim(head: Image.Image) -> Image.Image:
 
 
 def main() -> None:
-    if not os.path.exists(SOURCE):
-        raise SystemExit(f"reference image missing: {SOURCE}")
-    grid = sample_grid(Image.open(SOURCE).convert("RGB"))
+    source = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SOURCE
+    if not os.path.exists(source):
+        raise SystemExit(
+            f"reference image not found: {source}\n"
+            "The repository does not carry it. Pass a path, or drop a copy at\n"
+            f"  {DEFAULT_SOURCE}\n"
+            "You do not need it in order to build: hayekpet/assets/head.png is "
+            "checked in."
+        )
+    grid = sample_grid(Image.open(source).convert("RGB"))
     head = trim(quantise(cut_out(grid.crop(CROP))))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     head.save(OUT)

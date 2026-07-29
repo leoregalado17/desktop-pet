@@ -61,10 +61,21 @@ is click-through in its entirety.
 
 ## The artwork
 
-`tools/extract_head.py` recovers the head from `assets/reference/hayek.jpg` and
-writes `hayekpet/assets/head.png`. The reference is genuine pixel art, but
-photographed as large blocks over printed graph paper and then saved as a JPEG,
-so it needs undoing before it is usable:
+`tools/extract_head.py` recovers the head from the reference photograph and
+writes `hayekpet/assets/head.png`.
+
+**The repository does not carry that photograph** — it is somebody else's
+artwork, of a real person. Only its output is checked in, which is all the
+sprite generator and the build ever need. Re-run the extractor only when the
+crop or the palette changes, supplying the image yourself:
+
+```bash
+.venv/bin/python tools/extract_head.py path/to/reference.jpg
+```
+
+The reference is genuine pixel art, but photographed as large blocks over
+printed graph paper and then saved as a JPEG, so it needs undoing before it is
+usable:
 
 - **Finding the cell size** is the whole job. The printed graph rules every
   31 px and there are exactly **three art pixels per rule**, so a cell is 31/3.
@@ -201,6 +212,7 @@ quarantined — right-click → **Open** once, or
 
 ## Provenance
 
-The reference portrait in `assets/reference/` is not mine; the head is derived
-from it mechanically. It depicts a real person. Check the licensing of that
-image before publishing this anywhere public.
+The head is derived mechanically from a pixel-art portrait that is not mine, of
+a real person. That reference is deliberately **not** in this repository —
+only `hayekpet/assets/head.png`, its output. If you re-run the extractor, you
+supply the image yourself.

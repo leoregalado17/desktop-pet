@@ -80,7 +80,9 @@ absolute shebangs in `.venv/bin/*` all break. Rebuild rather than repair.
 
 ## Provenance
 
-The characters are fan art of real, identifiable people, and the reference
-images two of them are derived from are not mine. If you intend to do anything
-with this beyond running it on your own machine, check the licensing of those
-images first.
+The characters are fan art of real, identifiable people. Two of them are traced
+from pixel-art portraits that are not mine, and **those reference images are
+deliberately not in this repository** — only the derived output
+(`hayek-pet/hayekpet/assets/head.png`, `mises-pet/tools/head_art.py`), which is
+all the sprite generators and the builds need. Re-running either tracing tool
+means supplying the image yourself.

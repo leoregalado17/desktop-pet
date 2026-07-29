@@ -13,3 +13,9 @@ __pycache__/
 # macOS. Finder recreates these constantly -- see the note in the README about
 # what that does to `rm -rf .venv`.
 .DS_Store
+
+# Reference photographs the pets are traced from. Somebody else's artwork, of
+# real people -- derived output (head.png, head_art.py) is checked in instead,
+# so nothing here is needed to build.
+hayek-pet/assets/reference/
+*/assets/reference/
