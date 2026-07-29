@@ -1,0 +1,3 @@
+PySide6>=6.6
+Pillow>=10.0     # sprite generation only (tools/)
+py2app>=0.28     # packaging only

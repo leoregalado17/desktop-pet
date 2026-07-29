@@ -1,4 +1,5 @@
-# Virtualenv and build output -- 1.4 GB of the 1.4 GB in this directory
+# Virtualenvs and build output. Each pet carries its own, and together they are
+# ~4 GB against ~1 MB of actual source.
 .venv/
 build/
 dist/
@@ -9,5 +10,6 @@ __pycache__/
 *.egg-info/
 .eggs/
 
-# macOS
+# macOS. Finder recreates these constantly -- see the note in the README about
+# what that does to `rm -rf .venv`.
 .DS_Store

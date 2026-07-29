@@ -1,0 +1,13 @@
+# Virtualenv and build output
+.venv/
+build/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# macOS
+.DS_Store
