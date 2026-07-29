@@ -1,0 +1,4 @@
+PySide6>=6.6
+Pillow>=10.0     # sprite generation only (tools/make_sprites.py)
+py2app>=0.28     # packaging only
+pyobjc-framework-Quartz>=10.0
